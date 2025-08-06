@@ -14,8 +14,9 @@ Person(customer, "Customer", "A customer purchasing components or PCs.")
 
 ' ==== System Boundary ====
 System_Boundary(c1, "Computer Store Management System") {
+    Container(web_app, "Web Application", "Java, Spring MVC", "Delivers the static content and the Internet banking SPA")
+    Container(spa, "Single-Page App", "TypeScript, React", "Provides all the Internet banking functionality to customers via their web browser")
 
-    Container(web_app, "Web Application", "Java + Spring Boot (SPA)", "Provides customer and admin UI for managing inventory, receipts, and purchases.")
     Container(api_gateway, "API Gateway", "Java + Spring Boot, Docker", "Routes API requests to the correct microservice.")
 
     Container(customer_service, "customer-service", "Java + Spring Boot, Docker", "Handles customers, addresses, phones, and receipts.", $tags = "microService")
@@ -28,6 +29,9 @@ System_Boundary(c1, "Computer Store Management System") {
 }
 
 ' ==== Relationships ====
+Rel_Neighbor(web_app, spa, "Delivers")
+Rel(spa, api_gateway, "Uses", "async, JSON/HTTPS")
+
 Rel(customer, web_app, "Uses", "HTTPS")
 Rel(employee, web_app, "Uses", "HTTPS")
 

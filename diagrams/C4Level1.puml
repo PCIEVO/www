@@ -1,18 +1,22 @@
 @startuml
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
-' uncomment the following line and comment the first to use locally
-' !include C4_Context.puml
-
 LAYOUT_WITH_LEGEND()
 
-title System Context diagram for PC Shop System
+SHOW_PERSON_OUTLINE()
 
-Person(Customer, "Customer", "A customer of the PC Shop System.")
-Person(Employee, "employee", "An employee of the PC Shop System.")
+title Level 1 - System Context Diagram for Computer Store Management System
 
-System(pcshop_system, "PC Management System", "Allows shop staff to manage, clients to access.")
+' ==== External Actors ====
+Person(customer, "Customer", "A customer who browses and purchases PCs or components.")
+Person(employee, "Employee", "An employee who manages inventory, builds custom PCs, and processes sales.")
+System_Ext(payment_gateway, "Payment Gateway", "External system for processing online transactions (e.g., Stripe/PayPal)")
 
-Rel(Employee, pcshop_system, "Tracks inventory and customer purchases using")
-Rel(Customer, pcshop_system, "Is able to view, rent or purchase a book from catalog.")
+' ==== System ====
+System(csms, "Computer Store Management System", "Manages inventory, customers, custom builds, and receipts for a computer store.")
+
+' ==== Relationships ====
+Rel(customer, csms, "Browses products, purchases PCs and components", "Web/Mobile")
+Rel(employee, csms, "Manages customers, inventory, and receipts", "Internal web app")
+Rel(csms, payment_gateway, "Processes payments", "HTTPS/API")
 
 @enduml
