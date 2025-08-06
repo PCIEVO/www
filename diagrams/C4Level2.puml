@@ -1,0 +1,48 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+LAYOUT_WITH_LEGEND()
+AddElementTag("microService", $shape=EightSidedShape(), $bgColor="CornflowerBlue", $fontColor="white", $legendText="Microservice\neight sided")
+AddElementTag("storage", $shape=RoundedBoxShape(), $bgColor="lightSkyBlue", $fontColor="white")
+
+SHOW_PERSON_OUTLINE()
+
+title Container Diagram - Computer Store Management System
+
+' ==== Actors ====2
+Person(employee, "Employee", "An employee managing customers, inventory, and sales.")
+Person(customer, "Customer", "A customer purchasing components or PCs.")
+
+' ==== System Boundary ====
+System_Boundary(c1, "Computer Store Management System") {
+
+    Container(web_app, "Web Application", "Java + Spring Boot (SPA)", "Provides customer and admin UI for managing inventory, receipts, and purchases.")
+    Container(api_gateway, "API Gateway", "Java + Spring Boot, Docker", "Routes API requests to the correct microservice.")
+
+    Container(customer_service, "customer-service", "Java + Spring Boot, Docker", "Handles customers, addresses, phones, and receipts.", $tags = "microService")
+    Container(inventory_service, "inventory-service", "Java + Spring Boot, Docker", "Manages components, pre-built PCs, and custom builds.", $tags = "microService")
+    Container(transaction_service, "transaction-service", "Java + Spring Boot, Docker", "Handles receipts, payments, and transactions.", $tags = "microService")
+
+    ContainerDb(customer_db, "customer-postgres", "PostgreSQL", "Stores customers and receipts.", $tags = "storage")
+    ContainerDb(inventory_db, "inventory-postgres", "PostgreSQL", "Stores components, products, and inventory data.", $tags = "storage")
+    ContainerDb(transaction_db, "transaction-mongodb", "MongoDB", "Stores receipts and payment transactions.", $tags = "storage")
+}
+
+' ==== Relationships ====
+Rel(customer, web_app, "Uses", "HTTPS")
+Rel(employee, web_app, "Uses", "HTTPS")
+
+Rel(web_app, api_gateway, "Uses", "HTTPS/JSON")
+
+Rel(api_gateway, customer_service, "Routes API calls to", "HTTP/JSON")
+Rel(api_gateway, inventory_service, "Routes API calls to", "HTTP/JSON")
+Rel(api_gateway, transaction_service, "Routes API calls to", "HTTP/JSON")
+
+Rel(customer_service, customer_db, "Reads/Writes", "JDBC/SQL/TCP")
+Rel(inventory_service, inventory_db, "Reads/Writes", "JDBC/SQL/TCP")
+Rel(transaction_service, transaction_db, "Reads/Writes", "MongoDB/TCP")
+
+' Services interaction
+Rel(transaction_service, customer_service, "Fetches customer info for receipts", "HTTP/JSON")
+Rel(transaction_service, inventory_service, "Fetches product info for receipts", "HTTP/JSON")
+
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+' uncomment the following line and comment the first to use locally
+' !include C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title System Context diagram for PC Shop System
+
+Person(Customer, "Customer", "A customer of the PC Shop System.")
+Person(Employee, "employee", "An employee of the PC Shop System.")
+
+System(pcshop_system, "PC Management System", "Allows shop staff to manage, clients to access.")
+
+Rel(Employee, pcshop_system, "Tracks inventory and customer purchases using")
+Rel(Customer, pcshop_system, "Is able to view, rent or purchase a book from catalog.")
+
+@enduml
