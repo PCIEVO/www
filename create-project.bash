@@ -1,0 +1,4 @@
+spring init --type=gradle-project --build=gradle --java-version=17 --packaging=jar --name=api-gateway --package-name=com.isaacwallace.api-gateway --groupId=com.isaacwallace.api-gateway --version=1.0.0-SNAPSHOT api-gateway
+spring init --type=gradle-project --build=gradle --java-version=17 --packaging=jar --name=inventory-service --package-name=com.isaacwallace.inventory-service --groupId=com.isaacwallace.inventory-service --version=1.0.0-SNAPSHOT inventory-service
+spring init --type=gradle-project --build=gradle --java-version=17 --packaging=jar --name=transaction-service --package-name=com.isaacwallace.transaction-service --groupId=com.isaacwallace.transaction-service --version=1.0.0-SNAPSHOT transaction-service
+spring init --type=gradle-project --build=gradle --java-version=17 --packaging=jar --name=customer-service --package-name=com.isaacwallace123.customer-service --groupId=com.isaacwallace123.customer-service --version=1.0.0-SNAPSHOT customer-service

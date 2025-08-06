@@ -1,0 +1,4 @@
+include 'api-gateway'
+include 'inventory-service'
+include 'customer-service'
+include 'transaction-service'
