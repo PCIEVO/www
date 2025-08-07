@@ -7,9 +7,7 @@ NC='\033[0m'
 MICROSERVICES=(
   "./transaction-service"
   "./inventory-service"
-  "./membership-service"
-  "./author-service"
-  "./employee-service"
+  "./customer-service"
   "./api-gateway"
 )
 
