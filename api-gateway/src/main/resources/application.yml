@@ -1,0 +1,45 @@
+server.port: 8080
+
+spring.datasource.hikari.initializationFailTimeout: 60000
+
+server:
+  error:
+    include-message: always
+
+logging:
+  level:
+    root: INFO
+    com.isaacwallace: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+
+app:
+  customer-service:
+    host: customer-service
+    port: 8080
+  inventory-service:
+    host: inventory-service
+    port: 8080
+  transaction-service:
+    host: transaction-service
+    port: 8080
+
+---
+
+spring:
+  application:
+    name: api-gateway
+
+  config:
+    activate:
+      on-profile: docker
+
+---
+
+spring:
+  application:
+    name: api-gateway
+
+  config:
+    activate:
+      on-profile: test

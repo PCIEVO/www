@@ -7,38 +7,41 @@ services:
 
   # PostgreSQL for Customer + Receipt Sub-Domains
   customer-postgres:
-    image: postgres:16
+    image: postgres:latest
+    hostname: customer-postgres
     container_name: customer-postgres
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_USER: appuser
-      POSTGRES_PASSWORD: pwd
-      POSTGRES_DB: customerdb
+      - POSTGRES_USER=customer-db
+      - PGUSER=customer-db
+      - POSTGRES_PASSWORD=pwd
     volumes:
-      - ./data/customer-postgres:/var/lib/postgresql/data
-      - ./init/customer:/docker-entrypoint-initdb.d
+      - ./data/customer-postgres:/var/lib/postgresql
+      - ./customer-service/data/init.d:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U appuser"]
+      test: "pg_isready -h customer-postgres"
       interval: 10s
       timeout: 5s
       retries: 5
 
   # PostgreSQL for Inventory Sub-Domain
   inventory-postgres:
-    image: postgres:16
+    image: postgres:latest
+    hostname: inventory-postgres
     container_name: inventory-postgres
     ports:
-      - "5433:5432"
+      - "5431:5432"
     environment:
-      POSTGRES_USER: appuser
-      POSTGRES_PASSWORD: pwd
-      POSTGRES_DB: inventorydb
+      - POSTGRES_USER=inventory-db
+      - PGUSER=inventory-db
+      - POSTGRES_PASSWORD=pwd
     volumes:
-      - ./data/inventory-postgres:/var/lib/postgresql/data
-      - ./init/inventory:/docker-entrypoint-initdb.d
+      - ./data/inventory-postgres:/var/lib/postgresql
+      - ./book-service/data/init.d:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U appuser"]
+      #      test: ["CMD", "mysqladmin", "ping", "-uuser", "-ppwd", "-h", "localhost"]
+      test: "pg_isready -h inventory-postgres"
       interval: 10s
       timeout: 5s
       retries: 5
@@ -50,12 +53,14 @@ services:
     hostname: transaction-mongodb
     ports:
       - 27017:27017
-    environment:
-      MONGO_INITDB_ROOT_USERNAME: user
-      MONGO_INITDB_ROOT_PASSWORD: pwd
-      MONGO_INITDB_DATABASE: transactions
     volumes:
-      - mongo:/data/db
+      - mongo:/data
+
+    environment:
+      - MONGO_INITDB_DATABASE=transaction-mongodb
+      - MONGO_INITDB_ROOT_USERNAME=user
+      - MONGO_INITDB_ROOT_PASSWORD=pwd
+      - MONGO_INITDB_DATABASE=transactions
     healthcheck:
       test: [ "CMD", "mongo", "--eval", "db.adminCommand('ping')", "--username", "user", "--password", "pwd", "--authenticationDatabase", "admin" ]
       interval: 10s
@@ -68,12 +73,13 @@ services:
 
   pgadmin:
     image: dpage/pgadmin4:latest
-    container_name: pgadmin
+    container_name: PostgresAdmin
+    restart: always
     ports:
       - "9000:80"
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+      - PGADMIN_DEFAULT_EMAIL=8Y2o6@example.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
     depends_on:
       - customer-postgres
       - inventory-postgres
@@ -124,14 +130,9 @@ services:
       dockerfile: Dockerfile
     container_name: customer-service
     ports:
-      - "8081:8080"
+      - "8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - DB_HOST=customer-postgres
-      - DB_PORT=5432
-      - DB_NAME=customerdb
-      - DB_USER=appuser
-      - DB_PASS=pwd
     volumes:
       - logs:/app/logs
     restart: always
@@ -144,16 +145,11 @@ services:
     build:
       context: inventory-service
       dockerfile: Dockerfile
-    container_name: inventory-service
+    hostname: inventory-service
     ports:
-      - "8084:8080"
+      - "8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - DB_HOST=inventory-postgres
-      - DB_PORT=5432
-      - DB_NAME=inventorydb
-      - DB_USER=appuser
-      - DB_PASS=pwd
     volumes:
       - logs:/app/logs
     restart: always
@@ -166,16 +162,11 @@ services:
     build:
       context: transaction-service
       dockerfile: Dockerfile
-    container_name: transaction-service
+    hostname: transaction-service
     ports:
-      - "8085:8080"
+      - "8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-      - MONGO_HOST=transaction-mongodb
-      - MONGO_PORT=27017
-      - MONGO_DB=transactions
-      - MONGO_USER=user
-      - MONGO_PASS=pwd
     volumes:
       - logs:/app/logs
     restart: always
