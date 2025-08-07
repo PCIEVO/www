@@ -1,0 +1,192 @@
+version: '3.8'
+
+services:
+  # =======================
+  # DATABASES
+  # =======================
+
+  # PostgreSQL for Customer + Receipt Sub-Domains
+  customer-postgres:
+    image: postgres:16
+    container_name: customer-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: pwd
+      POSTGRES_DB: customerdb
+    volumes:
+      - ./data/customer-postgres:/var/lib/postgresql/data
+      - ./init/customer:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL for Inventory Sub-Domain
+  inventory-postgres:
+    image: postgres:16
+    container_name: inventory-postgres
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: appuser
+      POSTGRES_PASSWORD: pwd
+      POSTGRES_DB: inventorydb
+    volumes:
+      - ./data/inventory-postgres:/var/lib/postgresql/data
+      - ./init/inventory:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U appuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB for Transactions/Receipts
+  transaction-mongodb:
+    image: mongo:5.0
+    container_name: transaction-mongodb
+    hostname: transaction-mongodb
+    ports:
+      - 27017:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: pwd
+      MONGO_INITDB_DATABASE: transactions
+    volumes:
+      - mongo:/data/db
+    healthcheck:
+      test: [ "CMD", "mongo", "--eval", "db.adminCommand('ping')", "--username", "user", "--password", "pwd", "--authenticationDatabase", "admin" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # =======================
+  # DATABASE TOOLS
+  # =======================
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    ports:
+      - "9000:80"
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    depends_on:
+      - customer-postgres
+      - inventory-postgres
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo_express
+    restart: always
+    ports:
+      - 8086:8081
+    environment:
+      ME_CONFIG_MONGODB_SERVER: transaction-mongodb
+      ME_CONFIG_MONGODB_PORT: 27017
+      ME_CONFIG_MONGODB_ADMINUSERNAME: user
+      ME_CONFIG_MONGODB_ADMINPASSWORD: pwd
+      ME_CONFIG_BASICAUTH_USERNAME: admin
+      ME_CONFIG_BASICAUTH_PASSWORD: admin
+    depends_on:
+      - transaction-mongodb
+
+  # =======================
+  # API GATEWAY
+  # =======================
+
+  api-gateway:
+    build:
+      context: api-gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    restart: always
+    depends_on:
+      - customer-service
+      - inventory-service
+      - transaction-service
+    privileged: true
+
+  # =======================
+  # SERVICES
+  # =======================
+
+  customer-service:
+    build:
+      context: customer-service
+      dockerfile: Dockerfile
+    container_name: customer-service
+    ports:
+      - "8081:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DB_HOST=customer-postgres
+      - DB_PORT=5432
+      - DB_NAME=customerdb
+      - DB_USER=appuser
+      - DB_PASS=pwd
+    volumes:
+      - logs:/app/logs
+    restart: always
+    depends_on:
+      customer-postgres:
+        condition: service_healthy
+    privileged: true
+
+  inventory-service:
+    build:
+      context: inventory-service
+      dockerfile: Dockerfile
+    container_name: inventory-service
+    ports:
+      - "8084:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DB_HOST=inventory-postgres
+      - DB_PORT=5432
+      - DB_NAME=inventorydb
+      - DB_USER=appuser
+      - DB_PASS=pwd
+    volumes:
+      - logs:/app/logs
+    restart: always
+    depends_on:
+      inventory-postgres:
+        condition: service_healthy
+    privileged: true
+
+  transaction-service:
+    build:
+      context: transaction-service
+      dockerfile: Dockerfile
+    container_name: transaction-service
+    ports:
+      - "8085:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - MONGO_HOST=transaction-mongodb
+      - MONGO_PORT=27017
+      - MONGO_DB=transactions
+      - MONGO_USER=user
+      - MONGO_PASS=pwd
+    volumes:
+      - logs:/app/logs
+    restart: always
+    depends_on:
+      transaction-mongodb:
+        condition: service_healthy
+    privileged: true
+
+# =======================
+# VOLUMES
+# =======================
+volumes:
+  logs: {}
+  mongo: {}

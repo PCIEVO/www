@@ -1,0 +1,22 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+LAYOUT_WITH_LEGEND()
+
+SHOW_PERSON_OUTLINE()
+
+title Level 1 - System Context Diagram for Computer Store Management System
+
+' ==== External Actors ====
+Person(customer, "Customer", "A customer who browses and purchases PCs or components.")
+Person(employee, "Employee", "An employee who manages inventory, builds custom PCs, and processes sales.")
+System_Ext(payment_gateway, "Payment Gateway", "External system for processing online transactions (e.g., Stripe/PayPal)")
+
+' ==== System ====
+System(csms, "Computer Store Management System", "Manages inventory, customers, custom builds, and receipts for a computer store.")
+
+' ==== Relationships ====
+Rel(customer, csms, "Browses products, purchases PCs and components", "Web/Mobile")
+Rel(employee, csms, "Manages customers, inventory, and receipts", "Internal web app")
+Rel(csms, payment_gateway, "Processes payments", "HTTPS/API")
+
+@enduml
