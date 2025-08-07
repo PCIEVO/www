@@ -1,4 +1,4 @@
-package com.isaacwallace123.customer_service;
+package com.isaacwallace.customer_service;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
