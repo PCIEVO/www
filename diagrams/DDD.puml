@@ -1,0 +1,163 @@
+@startuml
+hide circle
+
+top to bottom direction
+
+!define ENTITY(entityName) entity entityName << Entity >> #lightblue
+!define AGGREGATE(aggregateName) entity aggregateName << Aggregate >>
+!define AGGREGATE_ROOT(aggregateRootName) entity aggregateRootName << Aggregate Root >>
+!define VALUE_OBJECT(valueObjectName) class valueObjectName << Value Object >>
+!define ENUM(enumName) class enumName << Enum >>
+!pragma useVerticalIf on
+
+skinparam dpi 350
+skinparam packageStyle rectangle
+
+skinparam rectangle {
+    BackgroundColor #f7f4eb
+    BorderColor Black
+}
+rectangle "Computer Store Management" as BoundedContextSocialMedia #line.dashed {
+    package "Inventory Sub-Domain" #FFCDD2 {
+        AGGREGATE_ROOT(Component) #lightblue {
+            componentid: ComponentIdentifier
+            name: String
+            description: String
+            category: Category
+            icon: String
+            thumbnails: Thumbnail
+            specifications: Specification
+        }
+
+        VALUE_OBJECT(ComponentIdentifier) #Bisque {
+            upc: String
+        }
+
+        VALUE_OBJECT(Thumbnail) #Bisque {
+            url: String
+        }
+
+        VALUE_OBJECT(Specification) #Bisque {
+            field: String
+            value: String
+        }
+
+        ENUM(Category) #SandyBrown {
+            PSU,
+            GPU,
+            CPU,
+            ...etc
+        }
+
+        Component "1" o--> "1" ComponentIdentifier
+        Component "1" --> "1..*" Thumbnail
+        Component "1" --> "1..*" Specification
+
+        Component --> Category
+
+        AGGREGATE(Product) #lightblue {
+            productid: ProductIdentifier
+            serial_number: String
+            condition: Condition
+            availability: Availability
+        }
+
+        VALUE_OBJECT(ProductIdentifier) #Bisque {
+            id: UUID
+        }
+
+        ENUM(Condition) #SandyBrown {
+            Open-Box,
+            Refurbished,
+            New
+        }
+
+        ENUM(Availability) #SandyBrown {
+            Available,
+            Unavailable,
+            Backorder
+        }
+
+        Product "1" o--> "1" ProductIdentifier
+
+        Product --> Condition
+        Product --> Availability
+
+        Component "1" --> "1..*" Product
+    }
+
+    package "Receipt Sub-Domain" #Wheat {
+        AGGREGATE(Receipt) #lightblue {
+            receiptid: ReceiptIdentifier
+            customerid: CustomerIdentifier
+            productid: ProductIdentifier
+            payment: Payment
+            date: DateTime
+        }
+
+        VALUE_OBJECT(ReceiptIdentifier) #Bisque {
+            id: UUID
+        }
+
+        VALUE_OBJECT(Payment) #Bisque {
+            method: PaymentMethod
+            amount: Double
+        }
+
+        ENUM(PaymentMethod) #SandyBrown {
+            VISA,
+            MASTERCARD,
+            INTERACT,
+            AMEX,
+            CASH
+        }
+
+        Receipt "1" o--> "1" ReceiptIdentifier
+        Receipt "1" --> "1..*" Payment
+        Payment --> PaymentMethod
+    }
+
+    package "Customer Sub-Domain" #LightSkyBlue {
+        AGGREGATE_ROOT(Customer) #lightblue {
+            customerid: CustomerIdentifier
+            first_name: String
+            last_name: String
+            email: String
+            phone: Phone
+            address: Address
+        }
+
+        VALUE_OBJECT(CustomerIdentifier) #Bisque {
+            id: UUID
+        }
+
+        VALUE_OBJECT(Address) #Bisque {
+            street: String
+            city: String
+            postal: String
+            province: String
+        }
+
+        VALUE_OBJECT(Phone) #Bisque {
+            number: String
+            type: PhoneType
+        }
+
+        ENUM(PhoneType) #SandyBrown {
+            MOBILE,
+            HOME,
+            WORK
+        }
+
+        Customer "1" o--> "1" CustomerIdentifier
+        Customer --> Address
+        Customer --> Phone
+
+        Phone --> PhoneType
+    }
+
+    Receipt --> CustomerIdentifier
+    Receipt --> ProductIdentifier
+}
+
+@enduml
