@@ -9,7 +9,6 @@ server:
 logging:
   level:
     root: INFO
-    root: INFO
     com.isaacwallace: DEBUG
     org.hibernate.SQL: DEBUG
     org.hibernate.type.descriptor.sql.BasicBinder: TRACE
