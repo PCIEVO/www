@@ -52,7 +52,7 @@ services:
     container_name: transaction-mongodb
     hostname: transaction-mongodb
     ports:
-      - 27017:27017
+      - 27018:27017
     volumes:
       - mongo:/data
 
@@ -113,7 +113,7 @@ services:
       - "8080:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
-    restart: always
+    restart: no
     depends_on:
       - customer-service
       - inventory-service
@@ -135,7 +135,7 @@ services:
       - SPRING_PROFILES_ACTIVE=docker
     volumes:
       - logs:/app/logs
-    restart: always
+    restart: no
     depends_on:
       customer-postgres:
         condition: service_healthy
@@ -147,12 +147,12 @@ services:
       dockerfile: Dockerfile
     hostname: inventory-service
     ports:
-      - "8080"
+      - "8082:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     volumes:
       - logs:/app/logs
-    restart: always
+    restart: no
     depends_on:
       inventory-postgres:
         condition: service_healthy
@@ -164,12 +164,12 @@ services:
       dockerfile: Dockerfile
     hostname: transaction-service
     ports:
-      - "8080"
+      - "8083:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     volumes:
       - logs:/app/logs
-    restart: always
+    restart: no
     depends_on:
       transaction-mongodb:
         condition: service_healthy
