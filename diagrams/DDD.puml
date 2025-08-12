@@ -278,6 +278,26 @@ rectangle "Computer Store Management" as BoundedContextSocialMedia #line.dashed 
                 button_count: Int
                 weight: Float
             }
+
+            ENTITY(FAN) #lightblue {
+                productid: ProductIdentifier
+                size: Int
+                sound: Float
+                type: String
+            }
+
+            ENTITY(PC) #lightblue {
+                productid: ProductIdentifier
+                cpu: InventoryIdentifier
+                motherboard: InventoryIdentifier
+                ram: InventoryIdentifier[*]
+                ssd: InventoryIdentifier[*]
+                hdd: InventoryIdentifier[*]
+                case: InventoryIdentifier
+                psu: InventoryIdentifier
+                cooler: InventoryIdentifier
+                fans: InventoryIdentifier[*]
+            }
         }
 
         Product "1" o--> "1" ProductIdentifier
