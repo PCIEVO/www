@@ -1,14 +1,14 @@
 @startuml
 hide circle
 
-top to bottom direction
+'top to bottom direction
 
-!define ENTITY(entityName) entity entityName << Entity >> #lightblue
+!define ENTITY(entityName) entity entityName << Entity >>
 !define AGGREGATE(aggregateName) entity aggregateName << Aggregate >>
 !define AGGREGATE_ROOT(aggregateRootName) entity aggregateRootName << Aggregate Root >>
 !define VALUE_OBJECT(valueObjectName) class valueObjectName << Value Object >>
 !define ENUM(enumName) class enumName << Enum >>
-!pragma useVerticalIf on
+'!pragma useVerticalIf on
 
 skinparam dpi 350
 skinparam packageStyle rectangle
@@ -17,20 +17,131 @@ skinparam rectangle {
     BackgroundColor #f7f4eb
     BorderColor Black
 }
+
 rectangle "Computer Store Management" as BoundedContextSocialMedia #line.dashed {
-    package "Inventory Sub-Domain" #FFCDD2 {
-        AGGREGATE_ROOT(Component) #lightblue {
-            componentid: ComponentIdentifier
-            name: String
-            description: String
-            category: Category
-            icon: String
-            thumbnails: Thumbnail
-            specifications: Specification
+    together {
+        package "Inventory Sub-Domain" #DE7C8E {
+            AGGREGATE_ROOT(Inventory) #lightblue {
+                inventoryid: InventoryIdentifier
+                serial_number: SerialNumber
+                productid: ProductIdentifier
+                upc: String
+                condition: Condition
+                state: State
+                cost_cents: Int
+            }
+
+            VALUE_OBJECT(InventoryIdentifier) #Bisque {
+                id: UUID
+            }
+
+            VALUE_OBJECT(SerialNumber) #Bisque {
+                SN: UUID
+            }
+
+            ENUM(Condition) #SandyBrown {
+                NEW,
+                OPEN_BOX,
+            }
+
+            ENUM(State) #SandyBrown {
+                IN_STOCK,
+                RESERVED,
+                SOLD,
+                RMA,
+                LOST,
+                DAMAGED
+            }
+
+            Inventory "1" o--> "1" InventoryIdentifier
+            Inventory "1" o--> "1" SerialNumber
+
+            Inventory --> Condition
+            Inventory --> State
         }
 
-        VALUE_OBJECT(ComponentIdentifier) #Bisque {
+        package "Receipt Sub-Domain" #Wheat {
+            AGGREGATE(Receipt) #lightblue {
+                receiptid: ReceiptIdentifier
+                customerid: CustomerIdentifier
+                productid: ProductIdentifier
+                payment: Payment
+                date: DateTime
+            }
+
+            VALUE_OBJECT(ReceiptIdentifier) #Bisque {
+                id: UUID
+            }
+
+            VALUE_OBJECT(Payment) #Bisque {
+                method: PaymentMethod
+                amount: Double
+            }
+
+            ENUM(PaymentMethod) #SandyBrown {
+                VISA,
+                MASTERCARD,
+                INTERACT,
+                AMEX,
+                CASH
+            }
+
+            Receipt "1" o--> "1" ReceiptIdentifier
+            Receipt "1" --> "1..*" Payment
+            Payment --> PaymentMethod
+        }
+
+        package "Customer Sub-Domain" #LightSkyBlue {
+            AGGREGATE_ROOT(Customer) #lightblue {
+                customerid: CustomerIdentifier
+                first_name: String
+                last_name: String
+                email: String
+                phone: Phone
+                address: Address
+            }
+
+            VALUE_OBJECT(Address) #Bisque {
+                street: String
+                city: String
+                postal: String
+                province: String
+            }
+
+            VALUE_OBJECT(Phone) #Bisque {
+                number: String
+                type: PhoneType
+            }
+
+            ENUM(PhoneType) #SandyBrown {
+                MOBILE,
+                HOME,
+                WORK
+            }
+
+            VALUE_OBJECT(CustomerIdentifier) #Bisque {
+                id: UUID
+            }
+
+            Customer "1" o--> "1" CustomerIdentifier
+            Customer --> Address
+            Customer --> Phone
+
+            Phone --> PhoneType
+        }
+    }
+
+    package "Product Sub-Domain" #5FD47F {
+        AGGREGATE_ROOT(Product) #lightblue {
+            productid: ProductIdentifier
             upc: String
+            name: String
+            brand: String
+            category: Category
+            description: String
+            thumbnails: Thumbnail[*]
+            specs: Specification[*]
+            active: Boolean
         }
 
         VALUE_OBJECT(Thumbnail) #Bisque {
@@ -38,126 +149,161 @@ rectangle "Computer Store Management" as BoundedContextSocialMedia #line.dashed 
         }
 
         VALUE_OBJECT(Specification) #Bisque {
-            field: String
-            value: String
-        }
-
-        ENUM(Category) #SandyBrown {
-            PSU,
-            GPU,
-            CPU,
-            ...etc
-        }
-
-        Component "1" o--> "1" ComponentIdentifier
-        Component "1" --> "1..*" Thumbnail
-        Component "1" --> "1..*" Specification
-
-        Component --> Category
-
-        AGGREGATE(Product) #lightblue {
-            productid: ProductIdentifier
-            serial_number: String
-            condition: Condition
-            availability: Availability
+            field: String;
+            value: String;
+            unit: String
         }
 
         VALUE_OBJECT(ProductIdentifier) #Bisque {
             id: UUID
         }
 
-        ENUM(Condition) #SandyBrown {
-            Open-Box,
-            Refurbished,
-            New
+        ENUM(Category) #SandyBrown {
+            CPU,
+            GPU,
+            MOTHERBOARD,
+            SSD,
+            HDD,
+            RAM,
+            PSU,
+            CASE,
+            COOLER,
+            KEYBOARD,
+            MOUSE
         }
 
-        ENUM(Availability) #SandyBrown {
-            Available,
-            Unavailable,
-            Backorder
+        package "Product Categories" #9be0ae {
+            ENTITY(Motherboard) #lightblue {
+                productid: ProductIdentifier
+                socket: String
+                chipset: String
+                form_factor: String
+                memory_type: String
+                memory_slots: Int
+                memory_max: Int
+                m2_slots: Int
+                sata_slots: Int
+            }
+
+            ENTITY(SSD) #lightblue {
+                productid: ProductIdentifier
+                form: String
+                interface: String
+                generation: String
+                capacity: Int
+                read_speed: Int
+                write_speed: Int
+            }
+
+            ENTITY(CPU) #lightblue {
+                productid: ProductIdentifier
+                socket: String
+                cores: Int
+                threads: Int
+                base_clock: Float
+                boost_clock: Float
+                tdp: Int
+            }
+
+            ENTITY(GPU) #lightblue {
+                productid: ProductIdentifier
+                chipset: String
+                memory_size: Int
+                memory_type: String
+                core_clock: Int
+                boost_clock: Int
+                tdp: Int
+            }
+
+            ENTITY(HDD) #lightblue {
+                productid: ProductIdentifier
+                form: String
+                capacity: Int
+                rpm: Int
+                cache: Int
+                interface: String
+            }
+
+            ENTITY(RAM) #lightblue {
+                productid: ProductIdentifier
+                type: String
+                capacity: Int
+                modules: Int
+                speed: Int
+                cas_latency: Int
+            }
+
+            ENTITY(PSU) #lightblue {
+                productid: ProductIdentifier
+                wattage: Int
+                efficiency: String
+                modular: Boolean
+                form_factor: String
+            }
+
+            ENTITY(CASE) #lightblue {
+                productid: ProductIdentifier
+                form_factor: String
+                max_gpu_length: Int
+                max_psu_length: Int
+                drive_bays_35: Int
+                drive_bays_25: Int
+                included_fans: Int
+            }
+
+            ENTITY(COOLER) #lightblue {
+                productid: ProductIdentifier
+                type: String
+                height: Int
+                fan_count: Int
+                fan_size: Int
+                sound: Float
+                tdp: Int
+            }
+
+            ENTITY(KEYBOARD) #lightblue {
+                productid: ProductIdentifier
+                layout: String
+                switch_type: String
+                connectivity: String
+                key_count: Int
+                backlight: Boolean
+            }
+
+            ENTITY(MOUSE) #lightblue {
+                productid: ProductIdentifier
+                dpi: Int
+                sensor_type: String
+                connectivity: String
+                button_count: Int
+                weight: Float
+            }
         }
 
         Product "1" o--> "1" ProductIdentifier
+        Product --> Category
+        Product "1" --> "0..*" Thumbnail
+        Product "1" --> "0..*" Specification
 
-        Product --> Condition
-        Product --> Availability
-
-        Component "1" --> "1..*" Product
+        Product "0..1" --> Motherboard
+        Product "0..1" --> SSD
+        Product "0..1" --> CPU
+        Product "0..1" --> GPU
+        Product "0..1" --> HDD
+        Product "0..1" --> RAM
+        Product "0..1" --> PSU
+        Product "0..1" --> CASE
+        Product "0..1" --> COOLER
+        Product "0..1" --> KEYBOARD
+        Product "0..1" --> MOUSE
     }
 
-    package "Receipt Sub-Domain" #Wheat {
-        AGGREGATE(Receipt) #lightblue {
-            receiptid: ReceiptIdentifier
-            customerid: CustomerIdentifier
-            productid: ProductIdentifier
-            payment: Payment
-            date: DateTime
-        }
+    Receipt "1" o--> "1" CustomerIdentifier
+    Receipt "1" o--> "1..*" ProductIdentifier
+    Inventory "1" o--> "1" ProductIdentifier
 
-        VALUE_OBJECT(ReceiptIdentifier) #Bisque {
-            id: UUID
-        }
-
-        VALUE_OBJECT(Payment) #Bisque {
-            method: PaymentMethod
-            amount: Double
-        }
-
-        ENUM(PaymentMethod) #SandyBrown {
-            VISA,
-            MASTERCARD,
-            INTERACT,
-            AMEX,
-            CASH
-        }
-
-        Receipt "1" o--> "1" ReceiptIdentifier
-        Receipt "1" --> "1..*" Payment
-        Payment --> PaymentMethod
-    }
-
-    package "Customer Sub-Domain" #LightSkyBlue {
-        AGGREGATE_ROOT(Customer) #lightblue {
-            customerid: CustomerIdentifier
-            first_name: String
-            last_name: String
-            email: String
-            phone: Phone
-            address: Address
-        }
-
-        VALUE_OBJECT(CustomerIdentifier) #Bisque {
-            id: UUID
-        }
-
-        VALUE_OBJECT(Address) #Bisque {
-            street: String
-            city: String
-            postal: String
-            province: String
-        }
-
-        VALUE_OBJECT(Phone) #Bisque {
-            number: String
-            type: PhoneType
-        }
-
-        ENUM(PhoneType) #SandyBrown {
-            MOBILE,
-            HOME,
-            WORK
-        }
-
-        Customer "1" o--> "1" CustomerIdentifier
-        Customer --> Address
-        Customer --> Phone
-
-        Phone --> PhoneType
-    }
-
-    Receipt --> CustomerIdentifier
-    Receipt --> ProductIdentifier
+    Customer -[hidden]down-> Product
+    Receipt -[hidden]down-> Inventory
 }
 
 @enduml
