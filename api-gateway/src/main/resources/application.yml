@@ -17,6 +17,9 @@ app:
   customer-service:
     host: customer-service
     port: 8080
+  product-service:
+    host: product-service
+    port: 8080
   inventory-service:
     host: inventory-service
     port: 8080

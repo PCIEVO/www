@@ -25,7 +25,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # PostgreSQL for Inventory Sub-Domain
+    # PostgreSQL for Inventory Sub-Domain
   inventory-postgres:
     image: postgres:latest
     hostname: inventory-postgres
@@ -42,6 +42,27 @@ services:
     healthcheck:
       #      test: ["CMD", "mysqladmin", "ping", "-uuser", "-ppwd", "-h", "localhost"]
       test: "pg_isready -h inventory-postgres"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # PostgreSQL for Product Sub-Domain
+  product-postgres:
+    image: postgres:latest
+    hostname: product-postgres
+    container_name: product-postgres
+    ports:
+      - "5431:5432"
+    environment:
+      - POSTGRES_USER=product-db
+      - PGUSER=product-db
+      - POSTGRES_PASSWORD=pwd
+    volumes:
+      - ./data/product-postgres:/var/lib/postgresql
+      - ./product-service/data/init.d:/docker-entrypoint-initdb.d
+    healthcheck:
+      #      test: ["CMD", "mysqladmin", "ping", "-uuser", "-ppwd", "-h", "localhost"]
+      test: "pg_isready -h product-postgres"
       interval: 10s
       timeout: 5s
       retries: 5
@@ -83,6 +104,7 @@ services:
     depends_on:
       - customer-postgres
       - inventory-postgres
+      - product-postgres
 
   mongo-express:
     image: mongo-express
@@ -147,7 +169,7 @@ services:
       dockerfile: Dockerfile
     hostname: inventory-service
     ports:
-      - "8082:8080"
+      - "8081:8080"
     environment:
       - SPRING_PROFILES_ACTIVE=docker
     volumes:
@@ -155,6 +177,23 @@ services:
     restart: no
     depends_on:
       inventory-postgres:
+        condition: service_healthy
+    privileged: true
+
+  product-service:
+    build:
+      context: product-service
+      dockerfile: Dockerfile
+    hostname: product-service
+    ports:
+      - "8082:8080"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    volumes:
+      - logs:/app/logs
+    restart: no
+    depends_on:
+      product-postgres:
         condition: service_healthy
     privileged: true
 

@@ -8,6 +8,7 @@ MICROSERVICES=(
   "./transaction-service"
   "./inventory-service"
   "./customer-service"
+  "./product-service"
   "./api-gateway"
 )
 

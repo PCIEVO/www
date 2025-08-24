@@ -20,7 +20,7 @@ skinparam rectangle {
 
 rectangle "Computer Store Management" as BoundedContextSocialMedia #line.dashed {
     together {
-        package "Inventory Sub-Domain" #DE7C8E {
+        package "Inventory Sub-DomainInventory Sub-DomainInventory Sub-DomainInventory Sub-Domain" #DE7C8E {
             AGGREGATE_ROOT(Inventory) #lightblue {
                 inventoryid: InventoryIdentifier
                 serial_number: SerialNumber

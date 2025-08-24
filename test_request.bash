@@ -4,6 +4,7 @@ API_URLS=(
   "http://localhost:8080/api/v1/customer"
   "http://localhost:8080/api/v1/transactions"
   "http://localhost:8080/api/v1/inventory"
+  "http://localhost:8080/api/v1/product"
 )
 
 generate_random_value_for_key() {
