@@ -1,5 +1,8 @@
 export const ROUTES = {
   HOME: "/",
+  RETURNS: "/returns",
+  ABOUT: "/about",
+  FAQ: "/faq"
 } as const;
 
 export const RouteHelpers = {

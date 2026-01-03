@@ -7,21 +7,11 @@ type FooterColumn = { title: string; links: FooterLink[] };
 
 const COLS: FooterColumn[] = [
   {
-    title: "Gaming",
-    links: [
-      { label: "Shield", to: "/builds/shield" },
-      { label: "Frontier", to: "/builds/frontier" },
-      { label: "Horizon", to: "/builds/horizon" },
-      { label: "Great North", to: "/builds/great-north" }
-    ]
-  },
-  {
     title: "Shop Now",
     links: [
-      { label: "Gaming", to: "/gaming" },
-      { label: "Professional", to: "/professional" },
-      { label: "Ready to Ship", to: "/ready" },
-      { label: "Custom Build", to: "/contact" }
+      { label: "Gaming PCs", to: "/gaming" },
+      { label: "Workstations", to: "/professional" },
+      { label: "PCs of the month", to: "/ready" }
     ]
   },
   {
@@ -29,9 +19,7 @@ const COLS: FooterColumn[] = [
     links: [
       { label: "FAQ", to: "/faq" },
       { label: "About Us", to: "/about" },
-      { label: "Warranty", to: "/warranty" },
-      { label: "Returns", to: "/returns" },
-      { label: "Reviews", to: "/reviews" }
+      { label: "Warranty, Return & Refunds", to: "/returns" }
     ]
   },
   {
