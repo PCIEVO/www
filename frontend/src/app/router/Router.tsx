@@ -6,6 +6,7 @@ import { LandingPage } from "@pages/landing/LandingPage";
 import { WarrantyReturnRefundPage } from "@pages/about-us/WarrantyReturnRefundPage";
 import { AboutUsPage } from "@pages/about-us/AboutUsPage";
 import { FAQPage } from "@pages/about-us/FAQPage";
+import { ShoppingCart } from "@pages/shopping-cart/ShoppingCart";
 
 export const router = createBrowserRouter([
   {
@@ -49,6 +50,17 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <FAQPage />
+      }
+    ]
+  },
+  {
+    path: ROUTES.SHOPPING_CART,
+    element: <AppLayout />,
+    errorElement: <ErrorPage />,
+    children: [
+      {
+        index: true,
+        element: <ShoppingCart />
       }
     ]
   }

@@ -650,7 +650,7 @@ export function AppHeader({
           </div>
         </nav>
 
-        <Link to="/" className="hidden shrink-0 items-center lg:flex">
+        <Link to="/shopping-cart" className="hidden shrink-0 items-center lg:flex">
           <div className="w-10 shrink-0">
             <ShoppingCart />
           </div>
