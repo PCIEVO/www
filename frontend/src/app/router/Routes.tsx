@@ -1,5 +1,11 @@
 export const ROUTES = {
+  TESTING: "/1",
   HOME: "/",
+  RETURNS: "/returns",
+  ABOUT: "/about",
+  FAQ: "/faq",
+  SHOPPING_CART: "/shopping-cart",
+  TERMS_OF_SERVICES: "/tos"
 } as const;
 
 export const RouteHelpers = {

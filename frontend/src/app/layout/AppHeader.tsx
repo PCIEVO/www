@@ -43,103 +43,92 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   {
-    label: "Gaming",
+    label: "Gaming PCs",
     mega: {
       browseTitle: "Browse Collection",
       browseItems: [
-        { label: "Shield", to: "/builds/shield", description: "Best price to performance" },
-        { label: "Frontier", to: "/builds/frontier", description: "Unlock your gaming journey" },
-        { label: "Horizon", to: "/builds/horizon", description: "Advanced level gaming" },
-        { label: "Great North", to: "/builds/great-north", description: "The ultimate gaming PC" }
+        {
+          label: "Ready to go!",
+          to: "/gaming/allprebuilts",
+          description: "View all options"
+        },
+        {
+          label: "Customize your own PC!",
+          to: "/builds/frontier",
+          description: "Tune to your needs"
+        }
       ],
-      exploreTitle: "Explore more",
+      exploreTitle: "Our prebuilt tiers",
       exploreCards: [
         {
-          title: "Shop all Gaming PCs",
-          description: "Browse all PCs and quickly compare",
+          title: "Casual",
+          description: "Entry",
           to: "/gaming"
         },
         {
-          title: "Ready to Ship",
-          description: "Systems that ship fast (limited stock)",
+          title: "Enthusiast",
+          description: "Competitive",
           to: "/gaming/ready-to-ship"
         },
         {
-          title: "Custom Build",
-          description: "Configure your own build, start to finish",
+          title: "End Game",
+          description: "Top tier",
           to: "/custom-build"
         }
-      ],
-      featuredTitle: "Need help choosing?",
-      featuredDescription:
-        "Tell us your budget & games — we’ll recommend a build that stays cool and stable.",
-      featuredTo: "/contact",
-      featuredCtaLabel: "Get a Quote"
+      ]
     }
   },
   {
-    label: "Professional",
+    label: "Workstations",
     mega: {
-      browseTitle: "Workstations",
+      browseTitle: "Browse Collection",
       browseItems: [
         {
-          label: "Workstations",
-          to: "/professional/workstations",
-          description: "High-performance systems"
+          label: "Ready to work!",
+          to: "/builds/shield",
+          description: "View all options"
         },
         {
-          label: "Content Creation",
-          to: "/professional/content",
-          description: "For creators and editors"
-        },
-        {
-          label: "3D Rendering",
-          to: "/professional/rendering",
-          description: "Optimized for rendering"
-        },
-        { label: "Data Science", to: "/professional/data", description: "AI and machine learning" }
-      ],
-      exploreTitle: "Explore more",
-      exploreCards: [
-        {
-          title: "Shop all Workstations",
-          description: "Quiet, tuned builds for production workloads",
-          to: "/professional"
-        },
-        {
-          title: "Recommended Specs",
-          description: "Pick by workload: editing, CAD, ML, rendering",
-          to: "/professional/recommendations"
-        },
-        {
-          title: "Business / Bulk Orders",
-          description: "Consistent SKUs, invoicing, and deployment support",
-          to: "/professional/business"
+          label: "Customize your own PC!",
+          to: "/builds/frontier",
+          description: "Adjust to your workflow"
         }
       ],
-      featuredTitle: "Consult a build engineer",
-      featuredDescription: "We’ll match CPU/GPU/RAM to your apps and keep thermals under control.",
-      featuredTo: "/contact",
-      featuredCtaLabel: "Talk to Us"
+      exploreTitle: "Our prebuilt tiers",
+      exploreCards: [
+        {
+          title: "Hobbyist",
+          description: "",
+          to: "/gaming"
+        },
+        {
+          title: "Amateur",
+          description: "",
+          to: "/gaming/ready-to-ship"
+        },
+        {
+          title: "Professional",
+          description: "",
+          to: "/custom-build"
+        }
+      ]
     }
+  },
+  {
+    label: "PCs of the month",
+    to: "/pcsofthemonth"
+  },
+  {
+    label: "Services",
+    to: "/services"
   },
   {
     label: "About",
     dropdown: [
       { label: "About Us", to: "/about" },
-      { label: "FAQ", to: "/faq" },
-      { label: "Warranty", to: "/warranty" },
-      { label: "Returns", to: "/returns" },
-      { label: "Reviews", to: "/reviews" }
-    ]
-  },
-  { label: "Financing", to: "/financing" },
-  {
-    label: "Support",
-    dropdown: [
-      { label: "Contact Us", to: "/contact" },
-      { label: "Track Order", to: "/track" },
-      { label: "FAQ", to: "/faq" }
+      { label: "FAQ & Shipping", to: "/faq" },
+      { label: "Warranty & Returns & Refunds", to: "/returns" },
+      { label: "Contact Us", to: "/contactus" }
     ]
   }
 ];
@@ -203,7 +192,7 @@ function MegaMenu({ item, onNavigate }: { item: NavItem; onNavigate: () => void 
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium text-white/90 transition group-hover:text-white">
+                    <div className="text-md font-medium text-white/90 transition group-hover:text-white">
                       {dropItem.label}
                     </div>
                     {dropItem.description && (
@@ -217,35 +206,22 @@ function MegaMenu({ item, onNavigate }: { item: NavItem; onNavigate: () => void 
                 </Link>
               ))}
             </div>
-
-            <div className="mt-4 rounded-xl border border-white/10 bg-black/20 px-4 py-3">
-              <Link
-                to={item.label === "Gaming" ? "/gaming" : "/professional"}
-                onClick={onNavigate}
-                className="group flex items-center justify-between text-sm font-medium text-white/85 transition hover:text-white"
-              >
-                <span>
-                  {item.label === "Gaming" ? "Shop all Gaming PCs" : "Shop all Workstations"}
-                </span>
-                <ChevronRight className="h-4 w-4 text-white/40 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
           </div>
 
-          <div className="col-span-12 md:col-span-5">
-            <div className="border-b border-white/10 pb-3">
+          <div className="col-span-12 md:col-span-8">
+            <div className="border-b border-white/10">
               <div className="text-xs font-semibold tracking-wider text-white/80 uppercase">
                 {mega.exploreTitle}
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {mega.exploreCards.map((c) => (
                 <Link
                   key={c.to}
                   to={c.to}
                   onClick={onNavigate}
-                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-black/20 p-4 transition hover:bg-white/4"
+                  className="group relative grid grid-cols-2 items-center overflow-hidden rounded-2xl border border-white/10 bg-black/20 px-4 py-5 transition hover:bg-white/4"
                 >
                   <div className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-red-500/10 blur-2xl" />
                   <div className="relative">
@@ -259,39 +235,9 @@ function MegaMenu({ item, onNavigate }: { item: NavItem; onNavigate: () => void 
                       Learn more <ChevronRight className="h-3.5 w-3.5" />
                     </div>
                   </div>
+                  <img className="max-w-32" src="example_case.png" alt="example case" />
                 </Link>
               ))}
-            </div>
-          </div>
-
-          <div className="col-span-12 md:col-span-3">
-            <div className="border-b border-white/10 pb-3">
-              <div className="text-xs font-semibold tracking-wider text-white/80 uppercase">
-                Featured
-              </div>
-            </div>
-
-            <div className="mt-3 rounded-2xl border border-white/10 bg-linear-to-b from-black/25 to-black/10 p-5">
-              <div className="text-sm font-semibold text-white/90">
-                {mega.featuredTitle ?? "Featured"}
-              </div>
-              <div className="mt-2 text-xs leading-relaxed text-white/55">
-                {mega.featuredDescription ?? "Explore builds, benchmarks, and options."}
-              </div>
-
-              {mega.featuredTo && (
-                <div className="mt-4">
-                  <Link to={mega.featuredTo} onClick={onNavigate}>
-                    <Button variant="pcievo" className="w-full justify-center">
-                      {mega.featuredCtaLabel ?? "Learn More"} <ArrowRight className="h-4 w-4" />
-                    </Button>
-                  </Link>
-                </div>
-              )}
-            </div>
-
-            <div className="mt-3 text-[11px] text-white/35">
-              Typical lead time 3–7 days. Warranty options available.
             </div>
           </div>
         </div>
@@ -586,21 +532,6 @@ function MobileNav({
             })}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            <Link to="/builds" onClick={onClose}>
-              <Button variant="pcievoOutline" className="w-full justify-center">
-                <ShoppingCart className="h-4 w-4" />
-                Shop
-              </Button>
-            </Link>
-
-            <Link to="/contact" onClick={onClose}>
-              <Button variant="pcievo" className="w-full justify-center">
-                Quote <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-          </div>
-
           <div className="mt-4 text-[11px] text-white/35">
             Typical lead time 3–7 days. Warranty options available.
           </div>
@@ -694,28 +625,19 @@ export function AppHeader({
     <header
       ref={headerRef}
       className={[
-        "relative z-50 border-b border-white/10 bg-black/25 backdrop-blur-md",
+        "z-50 flex border-b border-white/10 bg-black/25 pt-5 pb-8 backdrop-blur-md lg:justify-center",
         className ?? ""
       ].join(" ")}
     >
-      <div className="app-container flex items-center justify-between gap-4 py-4">
-        <Link to="/" className="flex shrink-0 items-center gap-3">
-          <div className="h-9 w-9 shrink-0 rounded-md border border-white/10 bg-black/30 p-1.5">
-            <img src="/PCIEVOApp.svg" alt="PCIEVO" className="h-full w-full object-contain" />
-          </div>
-
-          <div className="min-w-0 leading-tight">
-            <div className="text-sm font-semibold whitespace-nowrap text-white">PCiEvolution</div>
-
-            <div className="truncate font-mono text-[11px] tracking-wide text-white/45">
-              {subtitle}
-            </div>
+      <div className="flex w-full justify-between px-3 lg:justify-center">
+        <Link to="/" className="flex shrink-0">
+          <div className="w-60 shrink-0">
+            <img src="/PCIEVOApp.svg" alt="PCIEVO" className="w-full object-contain" />
           </div>
         </Link>
-
-        <nav className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
-          <div className="flex w-full justify-center overflow-x-auto px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex min-w-max items-center gap-4 text-sm text-white/70 lg:gap-6">
+        <nav className="mt-3 hidden min-w-0 items-center justify-center lg:flex lg:px-12">
+          <div className="flex w-full justify-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-w-max items-center gap-6 text-white/70 lg:text-xl">
               {NAV_ITEMS.map((item) => (
                 <NavItemButton
                   key={item.label}
@@ -728,20 +650,13 @@ export function AppHeader({
           </div>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <Link to="/builds" className="hidden sm:block">
-            <Button variant="pcievoOutline">
-              <ShoppingCart className="h-4 w-4" />
-              Shop Now
-            </Button>
-          </Link>
+        <Link to="/shopping-cart" className="mt-3 hidden shrink-0 items-center lg:flex">
+          <div className="w-10 shrink-0">
+            <ShoppingCart />
+          </div>
+        </Link>
 
-          <Link to="/contact" className="hidden sm:block">
-            <Button variant="pcievo">
-              Get a Quote <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
-
+        <div className="mt-3 flex shrink-0 items-center gap-2 justify-self-end">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -754,7 +669,7 @@ export function AppHeader({
       </div>
 
       {activeItem && (activeItem.mega || activeItem.dropdown) && (
-        <div ref={menuRef} className="relative hidden lg:block">
+        <div ref={menuRef} className="hidden lg:block">
           <div className="absolute inset-x-0 top-0 h-px bg-white/10" />
           <div className="absolute top-full right-0 left-0">
             <div
