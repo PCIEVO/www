@@ -625,19 +625,19 @@ export function AppHeader({
     <header
       ref={headerRef}
       className={[
-        "z-50 flex justify-center border-b border-white/10 bg-black/25 py-5 backdrop-blur-md",
+        "z-50 flex border-b border-white/10 bg-black/25 pt-5 pb-8 backdrop-blur-md lg:justify-center",
         className ?? ""
       ].join(" ")}
     >
-      <div className="flex gap-20">
+      <div className="flex w-full justify-between px-3 lg:justify-center">
         <Link to="/" className="flex shrink-0">
-          <div className="w-65 shrink-0">
+          <div className="w-60 shrink-0">
             <img src="/PCIEVOApp.svg" alt="PCIEVO" className="w-full object-contain" />
           </div>
         </Link>
-        <nav className="hidden min-w-0 flex-1 items-center justify-center lg:flex">
-          <div className="flex w-full justify-center overflow-x-auto px-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <div className="flex min-w-max items-center gap-4 text-2xl text-white/70 lg:gap-15">
+        <nav className="mt-3 hidden min-w-0 items-center justify-center lg:flex lg:px-12">
+          <div className="flex w-full justify-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="flex min-w-max items-center gap-6 text-white/70 lg:text-xl">
               {NAV_ITEMS.map((item) => (
                 <NavItemButton
                   key={item.label}
@@ -650,13 +650,13 @@ export function AppHeader({
           </div>
         </nav>
 
-        <Link to="/shopping-cart" className="hidden shrink-0 items-center lg:flex">
+        <Link to="/shopping-cart" className="mt-3 hidden shrink-0 items-center lg:flex">
           <div className="w-10 shrink-0">
             <ShoppingCart />
           </div>
         </Link>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="mt-3 flex shrink-0 items-center gap-2 justify-self-end">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
